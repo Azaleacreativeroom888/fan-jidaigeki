@@ -16,16 +16,18 @@
 
 :root {
   /* --- Color tokens --- */
-  --ink-black: #0e0d0a;
-  --ink-black-soft: #1a1712;
-  --ink-black-raise: #242017;
+  --bg: #c6c6c2;
+  --panel: #d9d9d5;
+  --panel-raise: #e6e6e2;
   --moon-gold: #e8b83c;
   --moon-gold-bright: #f4d35e;
-  --seal-red: #9e2b25;
-  --paper: #ece3cf;
-  --paper-dim: #cfc4a4;
-  --line-bronze: #4a4230;
-  --line-bronze-soft: #322c1f;
+  --seal-red: #8c2019;
+  --text: #111111;
+  --gold-text: #6b4e00;   /* 灰色背景でも読める濃い金色（文字用） */
+  --on-gold: #111111;     /* 黄色い面に乗せる文字色 */
+  --text-dim: #2f2f2c;
+  --line: #8d8d86;
+  --line-soft: #adada6;
 
   /* --- Type tokens --- */
   --font-display: 'Yuji Syuku', serif;
@@ -48,10 +50,10 @@ html { scroll-behavior: smooth; }
 
 body {
   margin: 0;
-  background: var(--ink-black);
-  color: var(--paper);
+  background: var(--bg);
+  color: var(--text);
   font-family: var(--font-body);
-  font-weight: 300;
+  font-weight: 400;
   line-height: 1.9;
   letter-spacing: 0.02em;
   -webkit-font-smoothing: antialiased;
@@ -72,7 +74,7 @@ img { max-width: 100%; display: block; }
   height: 22px;
   width: 100%;
   background:
-    radial-gradient(circle, var(--ink-black) 3.5px, transparent 3.6px) 0 0 / 26px 22px repeat-x,
+    radial-gradient(circle, var(--bg) 3.5px, transparent 3.6px) 0 0 / 26px 22px repeat-x,
     var(--moon-gold);
 }
 .sprocket-strip--footer { transform: scaleY(-1); }
@@ -83,7 +85,7 @@ img { max-width: 100%; display: block; }
   left: -9999px;
   top: 0;
   background: var(--moon-gold);
-  color: var(--ink-black);
+  color: var(--on-gold);
   padding: 10px 16px;
   z-index: 200;
   font-family: var(--font-heading);
@@ -98,9 +100,9 @@ img { max-width: 100%; display: block; }
   position: sticky;
   top: 0;
   z-index: 100;
-  background: rgba(14, 13, 10, 0.92);
+  background: rgba(198, 198, 194, 0.94);
   backdrop-filter: blur(6px);
-  border-bottom: 1px solid var(--line-bronze);
+  border-bottom: 1px solid var(--line);
 }
 
 .nav-inner {
@@ -119,7 +121,7 @@ img { max-width: 100%; display: block; }
   font-family: var(--font-heading);
   font-size: 1.15rem;
   font-weight: 600;
-  color: var(--paper);
+  color: var(--text);
   letter-spacing: 0.08em;
 }
 
@@ -130,7 +132,7 @@ img { max-width: 100%; display: block; }
   font-family: var(--font-body);
   font-size: 0.6rem;
   font-weight: 300;
-  color: var(--paper-dim);
+  color: var(--text-dim);
   letter-spacing: 0.2em;
   margin-top: 2px;
 }
@@ -149,7 +151,7 @@ img { max-width: 100%; display: block; }
 .nav-links a {
   position: relative;
   padding-bottom: 4px;
-  color: var(--paper-dim);
+  color: var(--text-dim);
   transition: color 0.25s ease;
 }
 .nav-links a::after {
@@ -162,7 +164,7 @@ img { max-width: 100%; display: block; }
 }
 .nav-links a:hover,
 .nav-links a:focus-visible,
-.nav-links a[aria-current="page"] { color: var(--moon-gold-bright); }
+.nav-links a[aria-current="page"] { color: var(--gold-text); }
 .nav-links a:hover::after,
 .nav-links a:focus-visible::after,
 .nav-links a[aria-current="page"]::after { right: 0; }
@@ -179,7 +181,7 @@ img { max-width: 100%; display: block; }
 .nav-toggle span {
   width: 24px;
   height: 2px;
-  background: var(--moon-gold);
+  background: var(--text);
   display: block;
   transition: transform 0.25s ease, opacity 0.25s ease;
 }
@@ -193,8 +195,8 @@ img { max-width: 100%; display: block; }
     position: absolute;
     top: 100%; left: 0; right: 0;
     flex-direction: column;
-    background: var(--ink-black-soft);
-    border-bottom: 1px solid var(--line-bronze);
+    background: var(--panel);
+    border-bottom: 1px solid var(--line);
     padding: 8px 24px 20px;
     gap: 16px;
     max-height: 0;
@@ -214,8 +216,8 @@ img { max-width: 100%; display: block; }
   text-align: center;
   overflow: hidden;
   background:
-    radial-gradient(ellipse at 50% 18%, rgba(232, 184, 60, 0.09), transparent 60%),
-    var(--ink-black);
+    radial-gradient(ellipse at 50% 18%, rgba(232, 184, 60, 0.32), transparent 62%),
+    var(--bg);
 }
 
 .hero-vertical-label {
@@ -225,7 +227,7 @@ img { max-width: 100%; display: block; }
   font-family: var(--font-heading);
   font-size: 0.85rem;
   letter-spacing: 0.5em;
-  color: var(--paper-dim);
+  color: var(--text-dim);
   opacity: 0.55;
 }
 .hero-vertical-label--left { left: clamp(10px, 4vw, 48px); }
@@ -241,7 +243,7 @@ img { max-width: 100%; display: block; }
   font-family: var(--font-heading);
   font-size: 0.8rem;
   letter-spacing: 0.5em;
-  color: var(--moon-gold);
+  color: var(--gold-text);
   margin: 0 0 18px;
 }
 
@@ -251,17 +253,16 @@ img { max-width: 100%; display: block; }
   font-size: clamp(2.6rem, 7vw, 4.6rem);
   line-height: 1.25;
   margin: 0 0 10px;
-  color: var(--paper);
-  text-shadow: 0 0 40px rgba(232, 184, 60, 0.18);
+  color: var(--text);
 }
 
-.hero h1 .accent { color: var(--moon-gold); }
+.hero h1 .accent { color: var(--gold-text); }
 
 .hero-en {
   font-family: var(--font-heading);
   font-size: 0.85rem;
   letter-spacing: 0.35em;
-  color: var(--paper-dim);
+  color: var(--text-dim);
   margin: 0 0 34px;
 }
 
@@ -269,7 +270,7 @@ img { max-width: 100%; display: block; }
   max-width: 560px;
   margin: 0 auto 40px;
   font-size: 1rem;
-  color: var(--paper-dim);
+  color: var(--text-dim);
 }
 
 .hero-actions { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
@@ -288,9 +289,9 @@ img { max-width: 100%; display: block; }
   border-radius: 2px;
   transition: background 0.25s ease, color 0.25s ease, transform 0.2s ease;
 }
-.btn--solid { background: var(--moon-gold); color: var(--ink-black); }
+.btn--solid { background: var(--moon-gold); color: var(--on-gold); }
 .btn--solid:hover, .btn--solid:focus-visible { background: var(--moon-gold-bright); transform: translateY(-2px); }
-.btn--outline { color: var(--moon-gold); }
+.btn--outline { color: var(--gold-text); }
 .btn--outline:hover, .btn--outline:focus-visible { background: rgba(232, 184, 60, 0.1); transform: translateY(-2px); }
 
 /* ==========================================================================
@@ -313,7 +314,7 @@ section { padding: 84px 0; }
   font-family: var(--font-heading);
   font-size: 0.75rem;
   letter-spacing: 0.4em;
-  color: var(--moon-gold);
+  color: var(--gold-text);
   margin-bottom: 14px;
 }
 .section-kicker::before,
@@ -321,19 +322,19 @@ section { padding: 84px 0; }
   content: '';
   width: 32px;
   height: 1px;
-  background: var(--line-bronze);
+  background: var(--line);
 }
 
 .section-head h2 {
   font-family: var(--font-heading);
   font-weight: 600;
   font-size: clamp(1.6rem, 3.4vw, 2.1rem);
-  color: var(--paper);
+  color: var(--text);
   margin: 0 0 14px;
 }
 
 .section-head p {
-  color: var(--paper-dim);
+  color: var(--text-dim);
   font-size: 0.95rem;
   margin: 0;
 }
@@ -346,9 +347,9 @@ section { padding: 84px 0; }
 }
 
 .section--tinted {
-  background: var(--ink-black-soft);
-  border-top: 1px solid var(--line-bronze-soft);
-  border-bottom: 1px solid var(--line-bronze-soft);
+  background: var(--panel);
+  border-top: 1px solid var(--line-soft);
+  border-bottom: 1px solid var(--line-soft);
 }
 
 /* ==========================================================================
@@ -362,41 +363,41 @@ section { padding: 84px 0; }
   align-items: center;
 }
 
-.about-copy p { color: var(--paper-dim); margin: 0 0 18px; }
+.about-copy p { color: var(--text-dim); margin: 0 0 18px; }
 .about-copy p:last-child { margin-bottom: 0; }
-.about-copy strong { color: var(--moon-gold-bright); font-weight: 500; }
+.about-copy strong { color: var(--gold-text); font-weight: 500; }
 
 .about-frame {
-  border: 1px solid var(--line-bronze);
+  border: 1px solid var(--line);
   padding: 32px;
-  background: var(--ink-black-raise);
+  background: var(--panel-raise);
   position: relative;
 }
 .about-frame::before {
   content: '';
   position: absolute;
   inset: 8px;
-  border: 1px solid var(--line-bronze-soft);
+  border: 1px solid var(--line-soft);
   pointer-events: none;
 }
 .about-frame h3 {
   font-family: var(--font-heading);
   font-size: 1.05rem;
-  color: var(--moon-gold);
+  color: var(--gold-text);
   margin: 0 0 16px;
   letter-spacing: 0.08em;
 }
 .about-frame ul { margin: 0; padding-left: 0; list-style: none; }
 .about-frame li {
   padding: 10px 0;
-  border-bottom: 1px solid var(--line-bronze-soft);
-  color: var(--paper-dim);
+  border-bottom: 1px solid var(--line-soft);
+  color: var(--text-dim);
   font-size: 0.92rem;
   display: flex;
   gap: 10px;
 }
 .about-frame li:last-child { border-bottom: none; }
-.about-frame li::before { content: '一'; color: var(--moon-gold); flex-shrink: 0; }
+.about-frame li::before { content: '一'; color: var(--gold-text); flex-shrink: 0; }
 
 @media (max-width: 800px) {
   .about-grid { grid-template-columns: 1fr; gap: 36px; }
@@ -410,17 +411,17 @@ section { padding: 84px 0; }
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 2px;
-  background: var(--line-bronze-soft);
-  border: 1px solid var(--line-bronze-soft);
+  background: var(--line-soft);
+  border: 1px solid var(--line-soft);
 }
 
 .work-card {
-  background: var(--ink-black-soft);
+  background: var(--panel);
   padding: 30px 26px;
   position: relative;
   transition: background 0.3s ease;
 }
-.work-card:hover { background: var(--ink-black-raise); }
+.work-card:hover { background: var(--panel-raise); }
 
 .work-card .work-num {
   font-family: var(--font-heading);
@@ -435,13 +436,13 @@ section { padding: 84px 0; }
   font-family: var(--font-heading);
   font-size: 1.15rem;
   font-weight: 600;
-  color: var(--paper);
+  color: var(--text);
   margin: 0 0 6px;
 }
 
 .work-card .work-meta {
   font-size: 0.78rem;
-  color: var(--moon-gold);
+  color: var(--gold-text);
   letter-spacing: 0.05em;
   margin-bottom: 14px;
   display: block;
@@ -449,7 +450,7 @@ section { padding: 84px 0; }
 
 .work-card p {
   font-size: 0.88rem;
-  color: var(--paper-dim);
+  color: var(--text-dim);
   margin: 0;
 }
 
@@ -469,7 +470,7 @@ section { padding: 84px 0; }
 
 .map-card {
   display: block;
-  border: 1px solid var(--line-bronze);
+  border: 1px solid var(--line);
   padding: 30px 22px;
   text-align: center;
   transition: border-color 0.25s ease, transform 0.25s ease, background 0.25s ease;
@@ -477,28 +478,28 @@ section { padding: 84px 0; }
 .map-card:hover, .map-card:focus-visible {
   border-color: var(--moon-gold);
   transform: translateY(-4px);
-  background: var(--ink-black-soft);
+  background: var(--panel);
 }
 
 .map-card .map-icon {
   width: 40px;
   height: 40px;
   margin: 0 auto 18px;
-  color: var(--moon-gold);
+  color: var(--gold-text);
 }
 
 .map-card h3 {
   font-family: var(--font-heading);
   font-size: 1.05rem;
   font-weight: 600;
-  color: var(--paper);
+  color: var(--text);
   margin: 0 0 10px;
   letter-spacing: 0.05em;
 }
 
 .map-card p {
   font-size: 0.85rem;
-  color: var(--paper-dim);
+  color: var(--text-dim);
   margin: 0;
 }
 
@@ -525,7 +526,7 @@ section { padding: 84px 0; }
    ========================================================================== */
 
 .site-footer {
-  background: var(--ink-black-soft);
+  background: var(--panel);
   padding-top: 0;
 }
 
@@ -542,7 +543,7 @@ section { padding: 84px 0; }
 .footer-about h3 {
   font-family: var(--font-heading);
   font-size: 1rem;
-  color: var(--moon-gold);
+  color: var(--gold-text);
   letter-spacing: 0.08em;
   margin: 0 0 20px;
 }
@@ -550,7 +551,7 @@ section { padding: 84px 0; }
 .contact-form { display: flex; flex-direction: column; gap: 14px; }
 .contact-form label {
   font-size: 0.78rem;
-  color: var(--paper-dim);
+  color: var(--text-dim);
   letter-spacing: 0.06em;
   margin-bottom: 6px;
   display: block;
@@ -558,9 +559,9 @@ section { padding: 84px 0; }
 .contact-form input,
 .contact-form textarea {
   width: 100%;
-  background: var(--ink-black);
-  border: 1px solid var(--line-bronze);
-  color: var(--paper);
+  background: var(--bg);
+  border: 1px solid var(--line);
+  color: var(--text);
   font-family: var(--font-body);
   font-size: 0.9rem;
   padding: 11px 13px;
@@ -576,7 +577,7 @@ section { padding: 84px 0; }
   align-self: flex-start;
   margin-top: 4px;
   background: var(--moon-gold);
-  color: var(--ink-black);
+  color: var(--on-gold);
   border: none;
   font-family: var(--font-heading);
   font-size: 0.9rem;
@@ -588,24 +589,24 @@ section { padding: 84px 0; }
 }
 .contact-form button:hover, .contact-form button:focus-visible { background: var(--moon-gold-bright); }
 
-.footer-about p { color: var(--paper-dim); font-size: 0.88rem; margin: 0 0 20px; }
+.footer-about p { color: var(--text-dim); font-size: 0.88rem; margin: 0 0 20px; }
 
 .sns-list { display: flex; gap: 14px; margin: 0 0 28px; padding: 0; list-style: none; }
 .sns-list a {
   width: 38px; height: 38px;
-  border: 1px solid var(--line-bronze);
+  border: 1px solid var(--line);
   border-radius: 50%;
   display: flex; align-items: center; justify-content: center;
-  color: var(--paper-dim);
+  color: var(--text-dim);
   transition: border-color 0.25s ease, color 0.25s ease;
   font-size: 0.75rem;
   font-family: var(--font-heading);
 }
-.sns-list a:hover, .sns-list a:focus-visible { border-color: var(--moon-gold); color: var(--moon-gold); }
+.sns-list a:hover, .sns-list a:focus-visible { border-color: var(--moon-gold); color: var(--gold-text); }
 
 .ai-notice {
   font-size: 0.76rem;
-  color: var(--paper-dim);
+  color: var(--text-dim);
   opacity: 0.75;
   border-left: 2px solid var(--seal-red);
   padding-left: 12px;
@@ -613,11 +614,11 @@ section { padding: 84px 0; }
 }
 
 .footer-bottom {
-  border-top: 1px solid var(--line-bronze-soft);
+  border-top: 1px solid var(--line-soft);
   padding: 22px 24px;
   text-align: center;
   font-size: 0.75rem;
-  color: var(--paper-dim);
+  color: var(--text-dim);
   letter-spacing: 0.05em;
 }
 
@@ -633,7 +634,7 @@ section { padding: 84px 0; }
   }
   .diary-entry {
     padding: 40px 0;
-    border-bottom: 1px solid var(--line-bronze-soft);
+    border-bottom: 1px solid var(--line-soft);
   }
   .diary-entry:first-child { padding-top: 0; }
   .diary-entry:last-child { border-bottom: none; }
@@ -642,7 +643,7 @@ section { padding: 84px 0; }
     font-family: var(--font-heading);
     font-size: 0.85rem;
     letter-spacing: 0.12em;
-    color: var(--moon-gold);
+    color: var(--gold-text);
     margin-bottom: 16px;
     position: relative;
     padding-left: 18px;
@@ -657,7 +658,7 @@ section { padding: 84px 0; }
     background: var(--seal-red);
   }
   .diary-entry p {
-    color: var(--paper-dim);
+    color: var(--text-dim);
     font-size: 0.98rem;
     line-height: 2;
     margin: 0 0 14px;
@@ -673,9 +674,9 @@ section { padding: 84px 0; }
     font-weight: 400;
     font-size: clamp(2.2rem, 5vw, 3rem);
     margin: 0 0 12px;
-    color: var(--paper);
+    color: var(--text);
   }
-  .page-hero p { color: var(--paper-dim); font-size: 0.95rem; margin: 0; }
+  .page-hero p { color: var(--text-dim); font-size: 0.95rem; margin: 0; }
 </style>
 </head>
 <body>
@@ -703,7 +704,7 @@ section { padding: 84px 0; }
         <li><a href="index.html">座敷 TOP</a></li>
         <li><a href="blog.html" aria-current="page">徒然帳 BLOG</a></li>
         <li><a href="ranking.html">番付表 RANKING</a></li>
-        <li><a href="gallery.html">錦絵の間 GALLARY</a></li>
+        <li><a href="gallery.html">錦絵の間 GALLERY</a></li>
         <li><a href="about.html">座主について ABOUT</a></li>
       </ul>
     </nav>
@@ -722,46 +723,18 @@ section { padding: 84px 0; }
 
   <section>
     <div class="container">
-      <div class="diary reveal">
-
-      　　<article class="diary-entry">
-          <span class="diary-date">2026.10.28</span>
-          <p>
-            時代小説の難しいところって単語が難しいんだよね。学生のときはどうしても単語が分からないところが多くて苦手だったんだけど、一回勉強してしまえば面白いなと思う。
-            奢侈禁止令なんて単語は時代小説くらいでしか聞いたことない。
-          </p>
-        </article>
+      <div class="diary">
 
         <article class="diary-entry">
-          <span class="diary-date">2026.10.05</span>
+          <span class="diary-date">2026.07.02</span>
           <p>
-            声優の子安武人のボイスドラマが歴史ものらしい。（幻想怪奇時代劇「六波羅探題異聞　葬刻(そうこく)の朱」）
-            六波羅探題は承久の乱で勝った鎌倉幕府が、京都や朝廷を監視し、西日本を統治するために京都の六波羅に設置した役所らしいんだけど、
-            なんだかちょっと難しい。でも楽しみ。
+            夜、配信で古い必殺シリーズを一話だけ見るつもりが三話も見てしまう。
+            殺しの前の「間」の長さが、今の映像文化だとかなり贅沢な時間の使い方に見える。
+            早くしろとは誰も思わないのだろうか、と考えて、いや自分はまったく思わなかったな、と気づく。
           </p>
-        </article>
-
-      　<article class="diary-entry">
-          <span class="diary-date">2026.10.05</span>
           <p>
-            サブスクで西郷どん見始めた。やっぱ西郷隆盛が主人公だと明るくていいね。
-            嫁になる糸の資料が少ないんだけど、幼馴染だったの？
-          </p>
-        </article>
-
-        <article class="diary-entry">
-          <span class="diary-date">2026.09.20</span>
-          <p>
-            「竜馬がゆく」を読んでるんだけど、すごく読みやすい。サラサラ読み進められる。
-             文章が読みやすいってだけで面白いと思っちゃう。
-          </p>
-        </article>
-
-        <article class="diary-entry">
-          <span class="diary-date">2026.07.04</span>
-          <p>
-            時代劇系なにもインプットしてないから、なにか良いのないかな？
-            司馬遼太郎とかいいかなって思ってるんだけど。
+            殺陣の音、特に鞘に納める瞬間の「かちん」という音の作り方が回によって違う気がして、
+            そのうち音響のことも調べてみたい。
           </p>
         </article>
 
